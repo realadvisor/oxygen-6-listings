@@ -1,0 +1,10 @@
+.last-word {
+  text-transform: uppercase;
+  color: #2F6690;
+}
+
+@media (max-width: 768px) {
+  .splide.brokers-slider .splide__slide img {
+    width: 100%;
+  }
+}

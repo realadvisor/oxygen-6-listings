@@ -81,42 +81,407 @@ class ListingsContainer extends \Breakdance\Elements\Element
     static function cssTemplate()
     {
         $template = file_get_contents(__DIR__ . '/css.twig');
+
         return $template;
     }
 
     static function designControls()
     {
         return [c(
-        "new_section",
-        "New Section",
-        [],
-        ['type' => 'section'],
-        false,
-        false,
-        [],
-        
-      )];
-    }
-
-    static function contentControls()
-    {
-        return [c(
         "map",
         "Map",
         [c(
-        "shop_map",
-        "Shop Map",
+        "marker_color",
+        "Marker Color",
         [],
-        ['type' => 'toggle', 'layout' => 'vertical'],
+        ['type' => 'color', 'layout' => 'vertical'],
         false,
         false,
         [],
         
       ), c(
-        "disable_map",
-        "Disable Map",
+        "marker_stroke_color",
+        "Marker Stroke Color",
         [],
-        ['type' => 'toggle', 'layout' => 'vertical'],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "marker_icon_type",
+        "Marker Icon Type",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'circle', 'text' => 'Circle'], ['value' => 'square', 'text' => 'Square'], ['value' => 'triangle', 'text' => 'Triangle'], ['value' => 'star', 'text' => 'Star'], ['value' => 'pin', 'text' => 'Pin'], ['value' => 'standard', 'text' => 'Standard Marker']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "marker_size",
+        "Marker Size",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "map_style",
+        "Map Style",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'default', 'text' => 'Default'], ['value' => 'greyscale', 'text' => 'Greyscale']]],
+        false,
+        false,
+        [],
+        
+      )],
+        ['type' => 'section', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "layout",
+        "Layout",
+        [c(
+        "component_color",
+        "Component Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      )],
+        ['type' => 'section', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "card",
+        "Card",
+        [c(
+        "listing_cards_border_width",
+        "Listing Card Border Width",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "listing_cards_border_color",
+        "Listing Card Border Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "listing_cards_box_shadow",
+        "Listing Card Box Shadow",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "listing_cards_border_radius",
+        "Listing Card Border Radius",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "listing_cards_padding",
+        "Listing Card Padding",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "listing_cards_text_align",
+        "Listing Card Text Align",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'left', 'text' => 'Left'], ['value' => 'center', 'text' => 'Center'], ['value' => 'right', 'text' => 'Right']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "general_font_size",
+        "General Font Size",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "general_font_color",
+        "General Font Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "general_font_weight",
+        "General Font Weight",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "general_letter_spacing",
+        "General Letter Spacing",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "general_text_transform",
+        "General Text Transform",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'not_set', 'text' => 'Not Set'], ['value' => 'none', 'text' => 'None'], ['value' => 'uppercase', 'text' => 'Uppercase'], ['value' => 'lowercase', 'text' => 'Lowercase'], ['value' => 'capitalize', 'text' => 'Capitalize']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_font_size",
+        "Location Font Size",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_font_color",
+        "Location Font Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_font_weight",
+        "Location Font Weight",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_letter_spacing",
+        "Location Letter Spacing",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_text_transform",
+        "Location Text Transform",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'not_set', 'text' => 'Not Set'], ['value' => 'none', 'text' => 'None'], ['value' => 'uppercase', 'text' => 'Uppercase'], ['value' => 'lowercase', 'text' => 'Lowercase'], ['value' => 'capitalize', 'text' => 'Capitalize']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_state_font_size",
+        "Location State Font Size",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_state_font_color",
+        "Location State Font Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_state_font_weight",
+        "Location State Font Weight",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_state_letter_spacing",
+        "Location State Letter Spacing",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "location_state_text_transform",
+        "Location State Text Transform",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'not_set', 'text' => 'Not Set'], ['value' => 'none', 'text' => 'None'], ['value' => 'uppercase', 'text' => 'Uppercase'], ['value' => 'lowercase', 'text' => 'Lowercase'], ['value' => 'capitalize', 'text' => 'Capitalize']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "title_font_size",
+        "Title Font Size",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "title_font_color",
+        "Title Font Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "title_font_weight",
+        "Title Font Weight",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "title_letter_spacing",
+        "Title Letter Spacing",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "title_text_transform",
+        "Title Text Transform",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'not_set', 'text' => 'Not Set'], ['value' => 'none', 'text' => 'None'], ['value' => 'uppercase', 'text' => 'Uppercase'], ['value' => 'lowercase', 'text' => 'Lowercase'], ['value' => 'capitalize', 'text' => 'Capitalize']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "features_font_size",
+        "Features Font Size",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "features_font_color",
+        "Features Font Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "features_font_weight",
+        "Features Font Weight",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "features_letter_spacing",
+        "Features Letter Spacing",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "features_text_transform",
+        "Features Text Transform",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'not_set', 'text' => 'Not Set'], ['value' => 'none', 'text' => 'None'], ['value' => 'uppercase', 'text' => 'Uppercase'], ['value' => 'lowercase', 'text' => 'Lowercase'], ['value' => 'capitalize', 'text' => 'Capitalize']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "price_font_size",
+        "Price Font Size",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "price_font_color",
+        "Price Font Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "price_font_weight",
+        "Price Font Weight",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "price_letter_spacing",
+        "Price Letter Spacing",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "price_text_transform",
+        "Price Text Transform",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'not_set', 'text' => 'Not Set'], ['value' => 'none', 'text' => 'None'], ['value' => 'uppercase', 'text' => 'Uppercase'], ['value' => 'lowercase', 'text' => 'Lowercase'], ['value' => 'capitalize', 'text' => 'Capitalize']]],
         false,
         false,
         [],
@@ -130,7 +495,462 @@ class ListingsContainer extends \Breakdance\Elements\Element
       ), c(
         "filters",
         "Filters",
+        [c(
+        "filters_border_width",
+        "Filters Border Width",
         [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_border_color",
+        "Filters Border Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_background_color",
+        "Filters Background Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_border_radius",
+        "Filters Border Radius",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_padding_top",
+        "Filters Padding Top",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_padding_right",
+        "Filters Padding Right",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_padding_bottom",
+        "Filters Padding Bottom",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_padding_left",
+        "Filters Padding Left",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_text_align",
+        "Filters Text Align",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'left', 'text' => 'Left'], ['value' => 'center', 'text' => 'Center'], ['value' => 'right', 'text' => 'Right']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_search_icon",
+        "Show Search Icon",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "locality_search_border_top",
+        "Locality Search Border Top",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "locality_search_border_right",
+        "Locality Search Border Right",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "locality_search_border_bottom",
+        "Locality Search Border Bottom",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "locality_search_border_left",
+        "Locality Search Border Left",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "locality_search_padding_left",
+        "Locality Search Left Padding",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_font_size",
+        "Filters Font Size",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_font_color",
+        "Filters Font Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_font_weight",
+        "Filters Font Weight",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_letter_spacing",
+        "Filters Letter Spacing",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters_text_transform",
+        "Filters Text Transform",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'none', 'text' => 'None'], ['value' => 'uppercase', 'text' => 'Uppercase'], ['value' => 'lowercase', 'text' => 'Lowercase'], ['value' => 'capitalize', 'text' => 'Capitalize']]],
+        false,
+        false,
+        [],
+        
+      )],
+        ['type' => 'section', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      )];
+    }
+
+    static function contentControls()
+    {
+        return [c(
+        "map",
+        "Map",
+        [c(
+        "show_map",
+        "Show Map",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "full_height_map",
+        "Show Map in Full Height",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "disable_map",
+        "Disable Map Entirely",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "disable_map_mobile",
+        "Disable Map Entirely (For Mobile)",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "map_full_width",
+        "Full Width Map",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "map_prioritise_map",
+        "Prioritise Map",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "alignment",
+        "Map Alignment",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'left', 'text' => 'Left'], ['text' => 'Right', 'value' => 'right']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "set_map_bounds",
+        "Set Map Bounds",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "map_latitude",
+        "Map Latitude",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "map_longitude",
+        "Map Longitude",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "map_zoom",
+        "Map Zoom Level",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => '1', 'text' => '1'], ['value' => '2', 'text' => '2'], ['value' => '3', 'text' => '3'], ['value' => '4', 'text' => '4'], ['value' => '5', 'text' => '5'], ['value' => '6', 'text' => '6'], ['value' => '7', 'text' => '7'], ['value' => '8', 'text' => '8'], ['value' => '9', 'text' => '9'], ['value' => '10', 'text' => '10'], ['value' => '11', 'text' => '11'], ['value' => '12', 'text' => '12'], ['value' => '13', 'text' => '13'], ['value' => '14', 'text' => '14'], ['value' => '15', 'text' => '15'], ['value' => '16', 'text' => '16'], ['value' => '17', 'text' => '17'], ['value' => '18', 'text' => '18'], ['value' => '19', 'text' => '19'], ['value' => '20', 'text' => '20']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "marker_color",
+        "Marker Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "marker_stroke_color",
+        "Marker Stroke Color",
+        [],
+        ['type' => 'color', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "marker_icon_type",
+        "Marker Icon Type",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'circle', 'text' => 'Circle'], ['value' => 'square', 'text' => 'Square'], ['value' => 'triangle', 'text' => 'Triangle'], ['value' => 'star', 'text' => 'Star'], ['value' => 'pin', 'text' => 'Pin'], ['value' => 'standard', 'text' => 'Standard Marker']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "marker_size",
+        "Marker Size",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "map_style",
+        "Map Style",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'default', 'text' => 'Default'], ['value' => 'greyscale', 'text' => 'Greyscale']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_breadcrumbs",
+        "Show Breadcrumbs",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      )],
+        ['type' => 'section', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "filters",
+        "Filters",
+        [c(
+        "show_filters",
+        "Show Filters",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_total_text",
+        "Show Total Text",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_filter_locality",
+        "Show Locality Filter",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_filter_property_type",
+        "Show Property Type Filter",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_filter_rooms",
+        "Show Rooms Filter",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_filter_price_range",
+        "Show Price Range Filter",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_filter_living_surface",
+        "Show Living Surface Filter",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_filter_listing_status",
+        "Show Listing Status Filter",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_filter_order_by",
+        "Show Order By Filter",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_filter_listing_type",
+        "Show Listing Type Filter",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "search_type",
+        "Locality Search Type",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'list', 'text' => 'Dropdown list'], ['value' => 'query', 'text' => 'Autocomplete (Places API)']]],
+        false,
+        false,
+        [],
+        
+      )],
         ['type' => 'section', 'layout' => 'vertical'],
         false,
         false,
@@ -139,7 +959,88 @@ class ListingsContainer extends \Breakdance\Elements\Element
       ), c(
         "layout",
         "Layout",
+        [c(
+        "theme",
+        "Theme",
         [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'base', 'text' => 'Base'], ['value' => 'rockwell', 'text' => 'Rockwell'], ['value' => 'pillar', 'text' => 'Pillar'], ['value' => 'mayfair', 'text' => 'Mayfair']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "content_type",
+        "Content Type",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'listings', 'text' => 'Listings (Sale)'], ['value' => 'rent', 'text' => 'Listings (Rental)'], ['value' => 'both', 'text' => 'Both (Sale and Rental)'], ['value' => 'developments', 'text' => 'Developments']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "grid_col",
+        "Max Grid Columns",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => '1', 'text' => '1'], ['value' => '2', 'text' => '2'], ['value' => '3', 'text' => '3'], ['value' => '4', 'text' => '4'], ['value' => '5', 'text' => '5'], ['value' => 'none', 'text' => 'None']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "max_container_width",
+        "Max Width (PX)",
+        [],
+        ['type' => 'number', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "grid_alignment",
+        "Alignment",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'left', 'text' => 'Left'], ['value' => 'center', 'text' => 'Center'], ['value' => 'right', 'text' => 'Right']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "listings_query",
+        "Listings Query",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'default', 'text' => 'Default (URL Parameters)'], ['value' => 'broker', 'text' => 'Broker ID (Used on broker page)'], ['value' => 'all', 'text' => 'All Listings'], ['value' => 'sold', 'text' => 'Sold Only']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "posts_per_page",
+        "Posts Per Page",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => '12', 'text' => '12'], ['value' => '24', 'text' => '24'], ['value' => '40', 'text' => '40'], ['value' => '42', 'text' => '42'], ['value' => '60', 'text' => '60']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "broker_sale_sold_tabs",
+        "Show For Sale/Sold Tabs",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "sold_ordering",
+        "Sold Ordering",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'latest', 'text' => 'Latest'], ['value' => 'sold_then_rented', 'text' => 'Sold then Rented'], ['value' => 'highest_value', 'text' => 'Highest Value'], ['value' => 'lowest_value', 'text' => 'Lowest Value']]],
+        false,
+        false,
+        [],
+        
+      )],
         ['type' => 'section', 'layout' => 'vertical'],
         false,
         false,
@@ -158,10 +1059,136 @@ class ListingsContainer extends \Breakdance\Elements\Element
         [],
         
       ), c(
+        "listings_link",
+        "Linkable Listings",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "listings_link_target",
+        "Open Links In",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => '_blank', 'text' => 'New Tab'], ['value' => '_self', 'text' => 'Same Page']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_title",
+        "Show Title",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_status",
+        "Show Status",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "status_style",
+        "Status Style",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'image', 'text' => 'In Image'], ['value' => 'inline', 'text' => 'Inline']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_rooms",
+        "Show Rooms",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_excerpt",
+        "Show Excerpt",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
         "show_price",
         "Show Price",
         [],
-        ['type' => 'toggle', 'layout' => 'vertical'],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_price_range",
+        "Show Price as Range",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "combine_rent_extra",
+        "Combine Rent Extra",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_price_suffix",
+        "Show Price Suffix (.-)",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_property_type",
+        "Show Property Type",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_floor_area",
+        "Show Floor Area",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "show_location",
+        "Show Location",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'true'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "override_on_request",
+        "Override On Request Text",
+        [],
+        ['type' => 'toggle', 'layout' => 'vertical', 'default' => 'false'],
         false,
         false,
         [],
@@ -171,6 +1198,33 @@ class ListingsContainer extends \Breakdance\Elements\Element
         "Linked",
         [],
         ['type' => 'toggle', 'layout' => 'vertical'],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "address_type",
+        "Address Type",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'default', 'text' => 'Locality, State'], ['value' => 'postcode_locality', 'text' => 'Postcode Locality']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "locality_separator",
+        "Locality Separator",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'space', 'text' => 'Space'], ['value' => 'comma', 'text' => 'Comma (,)'], ['value' => 'dot', 'text' => 'Centered Dot (•)'], ['value' => 'slash', 'text' => 'Backslash (/)'], ['value' => 'hyphen', 'text' => 'Hyphen (-)']]],
+        false,
+        false,
+        [],
+        
+      ), c(
+        "features_separator",
+        "Features Separator",
+        [],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [['value' => 'line', 'text' => 'Line (|)'], ['value' => 'dot', 'text' => 'Dot (•)'], ['value' => 'dash', 'text' => 'Dash (-)'], ['value' => 'slash', 'text' => 'Slash (/)'], ['value' => 'comma', 'text' => 'Comma (,)']]],
         false,
         false,
         [],

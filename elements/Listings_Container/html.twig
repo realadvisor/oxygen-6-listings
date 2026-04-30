@@ -1,1 +1,402 @@
-Blank Element
+{% set map = content.map|default({}) %}
+{% set layout = content.layout|default({}) %}
+{% set filters = content.filters|default({}) %}
+{% set card = content.card|default({}) %}
+
+{% set show_map = map.show_map|default(show_map|default(false)) %}
+{% set full_height_map = map.full_height_map|default(full_height_map|default(false)) %}
+{% set disable_map = map.disable_map|default(disable_map|default(false)) %}
+{% set disable_map_mobile = map.disable_map_mobile|default(disable_map_mobile|default(false)) %}
+{% set full_width_map = map.map_full_width|default(full_width_map|default(false)) %}
+{% set map_alignment = map.alignment|default(map_alignment|default('right')) %}
+{% set map_bounds = map.set_map_bounds|default(map_bounds|default(false)) %}
+{% set map_latitude = map.map_latitude|default(map_latitude|default('46.8182')) %}
+{% set map_longitude = map.map_longitude|default(map_longitude|default('8.2275')) %}
+{% set map_zoom = map.map_zoom|default(map_zoom|default('8')) %}
+{% set marker_color = map.marker_color|default(marker_color|default('#000000')) %}
+{% set marker_stroke_color = map.marker_stroke_color|default(marker_stroke_color|default('#FFFFFF')) %}
+{% set marker_icon_type = map.marker_icon_type|default(marker_icon_type|default('circle')) %}
+{% set marker_size = map.marker_size|default(marker_size|default('8')) %}
+{% set map_style = map.map_style|default(map_style|default('default')) %}
+{% set show_breadcrumbs = map.show_breadcrumbs|default(show_breadcrumbs|default(false)) %}
+
+{% set content_type = layout.content_type|default(content_type|default('listings')) %}
+{% set search_type = filters.search_type|default(search_type|default('list')) %}
+{% set grid_alignment = layout.grid_alignment|default(grid_alignment|default('left')) %}
+{% set grid_columns = layout.grid_col|default(grid_columns|default('3')) %}
+{% set max_width = layout.max_container_width|default(max_width|default('')) %}
+{% set posts_per_page = layout.posts_per_page|default(posts_per_page|default(40)) %}
+
+{% set show_filters = filters.show_filters|default(show_filters|default(true)) %}
+{% set show_filter_locality = filters.show_filter_locality|default(show_filter_locality|default(true)) %}
+{% set show_filter_property_type = filters.show_filter_property_type|default(show_filter_property_type|default(true)) %}
+{% set show_filter_rooms = filters.show_filter_rooms|default(show_filter_rooms|default(true)) %}
+{% set show_filter_price_range = filters.show_filter_price_range|default(show_filter_price_range|default(true)) %}
+{% set show_filter_living_surface = filters.show_filter_living_surface|default(show_filter_living_surface|default(true)) %}
+{% set show_filter_listing_status = filters.show_filter_listing_status|default(show_filter_listing_status|default(true)) %}
+{% set show_filter_listing_type = filters.show_filter_listing_type|default(show_filter_listing_type|default(false)) %}
+{% set show_filter_order_by = filters.show_filter_order_by|default(show_filter_order_by|default(true)) %}
+{% set show_total_text = filters.show_total_text|default(show_total_text|default(true)) %}
+
+{% set show_title = card.show_title|default(show_title|default(true)) %}
+{% set show_status = card.show_status|default(show_status|default(true)) %}
+{% set show_rooms = card.show_rooms|default(show_rooms|default(true)) %}
+{% set show_floor_area = card.show_floor_area|default(show_floor_area|default(true)) %}
+{% set show_location = card.show_location|default(show_location|default(true)) %}
+{% set show_price = card.show_price|default(show_price|default(true)) %}
+{% set show_price_range = card.show_price_range|default(show_price_range|default(false)) %}
+{% set show_excerpt = card.show_excerpt|default(show_excerpt|default(false)) %}
+{% set show_property_type = card.show_property_type|default(show_property_type|default(true)) %}
+{% set show_price_suffix = card.show_price_suffix|default(show_price_suffix|default(true)) %}
+{% set status_style = card.status_style|default(status_style|default('image')) %}
+{% set listings_link = card.listings_link|default(listings_link|default(true)) %}
+{% set listings_link_target = card.listings_link_target|default(listings_link_target|default('_blank')) %}
+{% set features_separator = card.features_separator|default(features_separator|default('line')) %}
+
+{% set listing_results_classes = [] %}
+{% if grid_alignment %}
+  {% set listing_results_classes = listing_results_classes|merge(['grid-align-' ~ grid_alignment]) %}
+{% endif %}
+{% if full_width_map and content_type != 'developments' %}
+  {% set listing_results_classes = listing_results_classes|merge(['full-width-map']) %}
+{% endif %}
+{% if not disable_map and content_type != 'developments' %}
+  {% set listing_results_classes = listing_results_classes|merge(['map-' ~ (map_alignment|default('right'))]) %}
+{% endif %}
+
+{% set container_classes = ['listings-container'] %}
+{% if disable_map %}
+  {% set container_classes = container_classes|merge(['map-disabled']) %}
+{% endif %}
+{% if disable_map_mobile %}
+  {% set container_classes = container_classes|merge(['mobile-map-disabled']) %}
+{% endif %}
+
+{% set filters_markup %}
+  {% if show_breadcrumbs %}
+    <div class="listing-breadcrumbs">
+      <span class="site-name">{{ site_name|default('') }}</span>
+      <span class="separator">/</span>
+      <span class="page-name">{{ page_name|default('') }}</span>
+    </div>
+  {% endif %}
+
+  <div id="filters" class="filters-container">
+    <div class="filters-first-row">
+      <div{% if max_width %} style="max-width: {{ max_width }}px; margin-left: auto; margin-right: auto;"{% endif %}>
+        {% if show_filter_locality %}
+          {% if search_type == 'list' %}
+            <div class="filter-item locality-container">
+              <select id="locality" name="locality" multiple>
+                {% for locality in data.search_taxonomy_options.locality|default([]) %}
+                  <option value="{{ locality.value }}"{% if locality.checked|default(false) %} selected{% endif %}>{{ locality.label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          {% else %}
+            <div class="filter-item locality-container">
+              <svg class="locality-search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.8983 9.91341C14.0692 5.99049 11.2011 -0.0243417 6.1123 7.40992e-05C2.74298 7.40992e-05 7.37967e-05 2.74302 7.37967e-05 6.11239C-0.0242917 11.2014 5.99041 14.0661 9.91327 10.895L12.8128 13.7946C12.9486 13.9304 13.1261 14 13.3036 14C13.9162 14.0035 14.2365 13.2481 13.7944 12.813C13.7979 12.813 10.8983 9.91341 10.8983 9.91341ZM6.1123 10.8323C3.50877 10.8323 1.39247 8.716 1.39247 6.11243C1.65004 -0.149593 10.5746 -0.146029 10.8323 6.11243C10.8323 8.716 8.71584 10.8323 6.1123 10.8323Z" fill="black"/>
+              </svg>
+              <input type="text" id="locality-search" name="locality" placeholder="Enter a location" autocomplete="off" data-google-places="true">
+            </div>
+          {% endif %}
+        {% endif %}
+
+        {% if content_type != 'developments' %}
+          <button id="toggle-filters" class="toggle-filters-button">
+            Advanced Filters
+            <span><div class="oxy-nav-menu-hamburger-wrap">...</div></span>
+          </button>
+
+          <div class="advanced-filters">
+            {% if content_type == 'both' and show_filter_listing_type %}
+              <div class="filter-item listing-type-container">
+                <select id="listing_type" name="listing_type" multiple>
+                  <option value="buy">Buy</option>
+                  <option value="rent">Rent</option>
+                </select>
+              </div>
+            {% endif %}
+
+            {% if show_filter_property_type %}
+              <div class="filter-item property-type-container">
+                <select id="property_type" name="property_type">
+                  {% for property_type in data.search_taxonomy_options.property_type|default([]) %}
+                    <option value="{{ property_type.value }}">{{ property_type.label }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endif %}
+
+            {% if show_filter_rooms %}
+              <div class="filter-item rooms-container">
+                <select id="no_of_rooms" name="no_of_rooms">
+                  {% for i in 1..6 %}
+                    <option value="{{ i }}">{{ i }}+</option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endif %}
+
+            {% if show_filter_price_range %}
+              <div class="filter-item">
+                <div class="price-label">Price</div>
+                <div class="price-range-slider">
+                  <div class="nouislider-range"></div>
+                  <div class="price-input-container">
+                    <input type="hidden" name="min_price" value="0">
+                    <input type="hidden" name="max_price" value="-1">
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+
+            {% if show_filter_living_surface %}
+              <div class="filter-item living-surface-container">
+                <select id="living_surface" name="living_surface">
+                  <option value="0-50">Up to 50 m²</option>
+                  <option value="50-100">50 - 100 m²</option>
+                  <option value="100-200">100 - 200 m²</option>
+                  <option value="200-500">200 - 500 m²</option>
+                  <option value="500+">500+ m²</option>
+                </select>
+              </div>
+            {% endif %}
+
+            {% if show_filter_listing_status %}
+              <div class="filter-item listing-status-container">
+                <select id="listing_status" name="listing_status" multiple>
+                  <option value="available">Available</option>
+                  <option value="reserved">Reserved</option>
+                  <option value="sold">Sold</option>
+                </select>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="filters-second-row"{% if max_width %} style="max-width: {{ max_width }}px;"{% endif %}>
+      {% if not disable_map and not disable_map_mobile and content_type != 'developments' %}
+        <div class="view-toggle">
+          <a href="#" class="view-toggle-btn list-view" data-view="list">List</a>
+          <a href="#" class="view-toggle-btn map-view active" data-view="map">Map</a>
+        </div>
+      {% endif %}
+
+      <div id="totals-text">
+        {% if show_total_text %}
+          {% if total_listings|default(0) > 0 %}
+            {{ total_listings }} listings found
+          {% else %}
+            No listings were found with your search criteria.
+          {% endif %}
+        {% endif %}
+      </div>
+
+      {% if show_filter_order_by %}
+        <div class="filter-item order-by-container">
+          <select id="order_by" name="order_by">
+            {% for value, label in data.order_by_choices|default({}) %}
+              <option value="{{ value }}"{% if data.order_by is defined and data.order_by == value %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endset %}
+
+<div
+  id="listing-results"
+  class="{{ listing_results_classes|join(' ') }}"
+  data-content-type="{{ content_type|default('listings') }}"
+  data-search-type="{{ search_type|default('list') }}"
+  data-show-room="{{ show_rooms ? 'true' : 'false' }}"
+  data-show-floor-area="{{ show_floor_area ? 'true' : 'false' }}"
+  data-show-location="{{ show_location ? 'true' : 'false' }}"
+  data-show-price="{{ show_price ? 'true' : 'false' }}"
+  data-show-excerpt="{{ show_excerpt ? 'true' : 'false' }}"
+  data-show-title="{{ show_title ? 'true' : 'false' }}"
+  data-status-style="{{ status_style|default('image') }}"
+  data-features-separator="{{ features_separator|default('line') }}"
+  data-default-listing-status="{{ default_listing_status|default('') }}"
+  data-default-order-by="{{ default_order_by|default('') }}"
+  data-posts-per-page="{{ posts_per_page|default(40) }}"
+  data-initial-show-map="{{ show_map ? 'true' : 'false' }}"
+>
+  {% if show_filters and not broker_id and not full_height_map %}
+    {{ filters_markup|raw }}
+  {% endif %}
+
+  <div>
+    <section class="{{ container_classes|join(' ') }}">
+      <div class="results-container"{% if max_width %} style="max-width: {{ max_width }}px; margin-left: auto; margin-right: auto;"{% endif %}>
+        {% if show_filters and not broker_id and full_height_map %}
+          {{ filters_markup|raw }}
+        {% endif %}
+
+        <div id="results" class="grid-col-{{ grid_columns|default('3') }}">
+          {% for listing in data.initial_listings|default([]) %}
+            {% set status_class = listing.status ? listing.status|lower : '' %}
+            {% set hide_price = (listing.status == 'reserved' and listing.hide_reserved_price) or (listing.status == 'sold' and listing.hide_sold_price) %}
+            {% set show_sold_instead_of_price = listing.show_sold_instead_of_price|default(false) %}
+            {% set is_development = content_type == 'developments' %}
+
+            {% if listings_link and not show_excerpt %}
+              <a href="{{ listing.permalink }}" class="listing-link" target="{{ listings_link_target|default('_blank') }}">
+            {% endif %}
+
+            <div class="listing-card {{ status_class }}">
+              {% if listings_link and show_excerpt %}
+                <a href="{{ listing.permalink }}" class="listing-link" target="{{ listings_link_target|default('_blank') }}">
+              {% endif %}
+
+              <div class="listing-image loading-overlay">
+                {% if listing.thumbnail %}
+                  <img src="{{ listing.thumbnail }}" alt="{{ listing.title }}" loading="lazy" class="lazy" data-src="{{ listing.thumbnail }}">
+                {% elseif placeholder_image and placeholder_image.url %}
+                  <div class="placeholder-wrapper">
+                    <img src="{{ placeholder_image.url }}" alt="{{ placeholder_text|default('Off Market') }}" class="placeholder-image lazy" loading="lazy" data-src="{{ placeholder_image.url }}">
+                    <div class="listing-placeholder">{{ placeholder_text|default('Off Market') }}</div>
+                  </div>
+                {% else %}
+                  <div class="listing-placeholder">{{ placeholder_text|default('Off Market') }}</div>
+                {% endif %}
+
+                {% if show_status and status_style == 'image' and listing.status_translation and (not is_development or (is_development and show_sold_instead_of_price)) %}
+                  <div class="listing-status {{ listing.status }}">{{ listing.status_translation }}</div>
+                {% endif %}
+              </div>
+
+              {% if listings_link and show_excerpt %}
+                </a>
+              {% endif %}
+
+              <div class="listing-details">
+                {% if show_status and status_style == 'inline' and listing.status_translation and (not is_development or (is_development and show_sold_instead_of_price)) %}
+                  <span class="listing-status {{ listing.status }}">{{ listing.status_translation }}</span>
+                {% endif %}
+
+                {% if show_location %}
+                  <div class="listing-location loading-overlay">{{ listing.locality|raw }}</div>
+                {% endif %}
+
+                {% if show_title %}
+                  <div class="listing-title loading-overlay">{{ listing.title }}</div>
+                {% endif %}
+
+                {% set features = [] %}
+                {% if show_property_type and listing.property_type %}
+                  {% set features = features|merge([listing.property_type]) %}
+                {% endif %}
+                {% if show_rooms and listing.features.rooms %}
+                  {% set features = features|merge([listing.features.rooms]) %}
+                {% endif %}
+                {% if show_floor_area and listing.features.living_surface %}
+                  {% set features = features|merge([listing.features.living_surface]) %}
+                {% endif %}
+
+                {% set separator = ' | ' %}
+                {% if features_separator == 'dot' %}
+                  {% set separator = ' • ' %}
+                {% elseif features_separator == 'dash' %}
+                  {% set separator = ' - ' %}
+                {% elseif features_separator == 'slash' %}
+                  {% set separator = ' / ' %}
+                {% elseif features_separator == 'comma' %}
+                  {% set separator = ', ' %}
+                {% endif %}
+
+                {% if features|length %}
+                  <div class="listing-meta loading-overlay">{{ features|join(separator) }}</div>
+                {% endif %}
+
+                {% if show_excerpt %}
+                  <div class="listing-excerpt loading-overlay">
+                    {{ listing.excerpt }} ...
+                    <a href="{{ listing.permalink }}" target="{{ listings_link_target|default('_blank') }}">Read more</a>
+                  </div>
+                {% endif %}
+
+                {% if show_price and not hide_price and (not is_development or (is_development and not show_sold_instead_of_price)) %}
+                  {% if not show_price_range %}
+                    <div class="listing-price loading-overlay">
+                      {% if listing.listing_type is defined and listing.listing_type == 'rent' %}
+                        {{ listing.price|raw }} <span class="price-per-month">{{ price_per_month|default('/ month') }}</span>
+                      {% elseif content_type == 'developments' %}
+                        {{ listing.from_price|raw }}
+                      {% else %}
+                        {{ listing.price|raw }}
+                      {% endif %}
+                    </div>
+                  {% else %}
+                    <div class="listing-price-range loading-overlay">
+                      {% if listing.price_range.price_indicator_html is defined and listing.price_range.price_indicator_html %}
+                        <div class="price-indicator">
+                          <span class="price-indicator-symbols">{{ listing.price_range.price_indicator_html|raw }}</span>
+                        </div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </div>
+
+            {% if listings_link and not show_excerpt %}
+              </a>
+            {% endif %}
+          {% endfor %}
+
+          {% if show_price and show_price_range %}
+            <div id="price-range-tooltip" class="price-range-tooltip">
+              <ul class="tooltip-items">
+                {% for range in price_ranges|default([]) %}
+                  {% set indicator = '' %}
+                  {% for i in 1..(range.price_indicator|default(1)) %}
+                    {% set indicator = indicator ~ '$' %}
+                  {% endfor %}
+                  <li class="tooltip-item">
+                    <span class="price-indicator-symbol">{{ indicator }}</span>
+                    <span class="price-range-text">{{ range.label|default('') }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if pagination %}
+          <div id="pagination" class="pagination-container">{{ pagination|raw }}</div>
+        {% endif %}
+      </div>
+
+      {% if not disable_map and content_type != 'developments' %}
+        <script>
+          window.listingSearch = window.listingSearch || {};
+          window.listingSearch.initialListingsData = {{ data.initial_listings|default([])|json_encode|raw }};
+          window.listingSearch.initialShowMap = {{ show_map ? 'true' : 'false' }};
+        </script>
+        <aside id="map-container" class="loading-overlay-map">
+          <div
+            id="map"
+            data-set-map-bounds="{{ map_bounds ? 'true' : 'false' }}"
+            data-map-latitude="{{ map_latitude|default('46.8182') }}"
+            data-map-longitude="{{ map_longitude|default('8.2275') }}"
+            data-map-zoom="{{ map_zoom|default('8') }}"
+            data-marker-color="{{ marker_color|default('#000000') }}"
+            data-marker-stroke-color="{{ marker_stroke_color|default('#FFFFFF') }}"
+            data-marker-icon-type="{{ marker_icon_type|default('circle') }}"
+            data-marker-size="{{ marker_size|default('8') }}"
+            data-map-style="{{ map_style|default('default') }}"
+            data-features-separator="{{ features_separator|default('line') }}"
+            {% if full_height_map %}data-full-height="true"{% endif %}
+            style="max-height: calc(100vh); height: 100%; min-height: 600px;"
+          ></div>
+        </aside>
+      {% endif %}
+    </section>
+  </div>
+</div>

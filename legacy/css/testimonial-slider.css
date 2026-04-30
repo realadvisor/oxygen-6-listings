@@ -1,0 +1,25 @@
+.oxy-testimonial-slider-element,
+.splide.testimonial-slider {
+  width: 100%;
+}
+
+.splide.testimonial-slider .splide__arrows {
+  display: flex;
+  justify-content: space-between;
+  float: right;
+  width: 150px;
+  margin-top: 25px;
+}
+
+.splide.testimonial-slider .splide__arrows > * {
+  position: relative;
+  background: none;
+}
+
+.testimonial-profession {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  opacity: 0.6;
+}

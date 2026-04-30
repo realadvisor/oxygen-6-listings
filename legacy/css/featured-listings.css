@@ -1,0 +1,137 @@
+img {
+  max-width: 100% !important;
+}
+
+.oxy-featured-listing-element,
+.splide.featured-listings {
+  width: 100%;
+}
+
+.featured_listing-image {
+  height: 550px;
+}
+
+.featured_listing-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image covers the div without distortion */
+  display: block; /* Removes any potential whitespace below the image */
+}
+
+/* Progress bar and arrows */
+.featured-listings .slider__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  margin-top: -35px;
+}
+.featured-listings .splide__arrows {
+  width: 670px;
+  display: flex;
+  font-size: 22px;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.featured-listings .splide__arrow {
+  background: none;
+  color: black;
+  padding: 5px 10px;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  left: unset;
+  right: unset;
+  top: unset;
+  transform: translate(0);
+}
+.featured-listings .splide__arrow:hover {
+  color: #7f0a33;
+}
+.featured-listings .carousel-progress {
+  background: #ccc;
+  flex: 1;
+}
+.featured-listings .progress-bar {
+  background: #7f0a33;
+  height: 2px;
+  transition: width 400ms ease;
+  width: 0;
+}
+.featured-listings .splide__slide {
+  background: white;
+}
+.featured-listings .splide__slide img {
+  width: 100%;
+}
+.featured-listings .featured_listing-details {
+  margin-top: 20px;
+  text-align: left;
+}
+
+/* Focus Center Slide */
+
+
+@media (min-width: 768px) {
+  .splide.featured-listings,
+  .featured-listings .splide__track {
+    overflow: visible;
+  }
+
+  .featured-listings .splide__slide .featured_listing {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0.6;
+  }
+
+  .featured-listings .splide__slide.is-active {
+    z-index: 1;
+    opacity: 1;
+  }
+
+  .featured-listings .splide__slide.is-active .featured_listing {
+    transform: scale(1.2);
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .featured-listings .splide__slide .featured_listing-details,
+  .featured-listings .splide__slide .featured_listing-price {
+    opacity: 0;
+    transition: opacity 0.1s ease;
+  }
+
+  .featured-listings .splide__slide.is-active .featured_listing-details,
+  .featured-listings .splide__slide.is-active .featured_listing-price {
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .splide.featured-listings,
+  .featured-listings .splide__track {
+    overflow: hidden;
+  }
+
+  .featured_listing-image {
+    height: 400px;
+  }
+  .featured-listings .slider__meta {
+    display: none;
+  }
+
+  .featured-listings .splide__arrows {
+    width: 100%;
+  }
+
+  .featured-listings .splide__slide.is-active .featured_listing {
+    transform: scale(1) !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .featured_listing-image {
+    height: 300px;
+  }
+}

@@ -1,0 +1,857 @@
+# Copyright (C) 2023 Aaron Pitts (RealAdvisor)
+# This file is distributed under the MIT License.
+msgid ""
+msgstr ""
+"Project-Id-Version: RealAdvisor Broker Sites 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/brokersites-theme\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2023-07-05T17:57:33+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.7.1\n"
+
+#. Theme Name of the theme
+msgid "RealAdvisor Broker Sites"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+msgid "https://realadvisor.com"
+msgstr ""
+
+#. Description of the theme
+msgid "Theme for RealAdvisor Broker Sites."
+msgstr ""
+
+#. Author of the theme
+msgid "Aaron Pitts (RealAdvisor)"
+msgstr ""
+
+#: app/Classes/Listing.php:108
+#: app/helpers.php:147
+msgid "Apartment"
+msgstr ""
+
+#: app/Classes/Listing.php:110
+#: app/helpers.php:149
+msgid "House"
+msgstr ""
+
+#: app/Classes/Listing.php:112
+#: app/helpers.php:151
+msgid "Commercial"
+msgstr ""
+
+#: app/Classes/Listing.php:114
+#: app/helpers.php:153
+msgid "Plot"
+msgstr ""
+
+#: app/Classes/Listing.php:116
+#: app/helpers.php:155
+msgid "Parking"
+msgstr ""
+
+#: app/Classes/Listing.php:129
+msgid "Building"
+msgstr ""
+
+#: app/Classes/Listing.php:368
+#: resources/views/components/lot.blade.php:37
+#: resources/views/partials/listings-developments/features-row.blade.php:41
+#: resources/views/partials/listings-developments/lot-modal.blade.php:35
+#: resources/views/partials/listings-developments/lots.blade.php:14
+#: resources/views/partials/search/filters/rooms.blade.php:2
+msgid "Rooms"
+msgstr ""
+
+#: app/Classes/ListingsSearchRestEndpoint.php:53
+msgid "%s properties"
+msgstr ""
+
+#: app/Classes/ListingsSearchRestEndpoint.php:136
+#: app/setup.php:77
+#: resources/views/partials/search/rental-results.blade.php:5
+#: resources/views/partials/search/results.blade.php:5
+msgid "%s listings found"
+msgstr ""
+
+#: app/Classes/ListingsSearchRestEndpoint.php:140
+#: app/setup.php:78
+#: resources/views/partials/search/rental-results.blade.php:5
+#: resources/views/partials/search/results.blade.php:5
+msgid "No listings were found with your search criteria."
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:21
+msgid "Logo size"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:29
+#: app/Classes/ThemeCustomizer.php:207
+msgid "Border radius"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:38
+msgid "Primary color"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:46
+msgid "Secondary color"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:54
+msgid "Accent color"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:62
+msgid "Gray color"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:70
+msgid "Headings text color"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:77
+msgid "Body text color"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:130
+msgid "Typography"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:135
+msgid "Misc"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:177
+msgid "Logo Size"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:181
+msgid "Extra small"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:182
+#: app/Classes/ThemeCustomizer.php:212
+#: app/setup.php:303
+msgid "Small"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:183
+#: app/Classes/ThemeCustomizer.php:213
+msgid "Default"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:184
+#: app/Classes/ThemeCustomizer.php:214
+msgid "Medium"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:185
+#: app/Classes/ThemeCustomizer.php:215
+msgid "Large"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:186
+msgid "Extra large"
+msgstr ""
+
+#: app/Classes/ThemeCustomizer.php:211
+msgid "None"
+msgstr ""
+
+#: app/filters.php:28
+msgid "Hero large"
+msgstr ""
+
+#: app/filters.php:29
+msgid "Hero medium"
+msgstr ""
+
+#: app/filters.php:30
+msgid "Hero mmall"
+msgstr ""
+
+#: app/filters.php:129
+#: app/helpers.php:139
+msgid "%s room"
+msgstr ""
+
+#: app/filters.php:131
+#: app/helpers.php:141
+msgid "%s rooms"
+msgstr ""
+
+#: app/filters.php:165
+msgid "Construction year must be under %s"
+msgstr ""
+
+#: app/filters.php:168
+msgid "Construction year must be over %s"
+msgstr ""
+
+#: app/filters.php:181
+msgid "Renovation year must be under %s"
+msgstr ""
+
+#: app/filters.php:184
+msgid "Renovation year cannot be before construction year"
+msgstr ""
+
+#: app/helpers.php:71
+msgid "On request"
+msgstr ""
+
+#: app/helpers.php:114
+msgid "Ground"
+msgstr ""
+
+#: app/helpers.php:116
+msgid "1st"
+msgstr ""
+
+#: app/helpers.php:118
+msgid "2nd"
+msgstr ""
+
+#: app/helpers.php:120
+msgid "3rd"
+msgstr ""
+
+#: app/helpers.php:123
+msgid "%sth"
+msgstr ""
+
+#: app/helpers.php:157
+msgid "Child Friendly"
+msgstr ""
+
+#: app/helpers.php:159
+msgid "Elevator"
+msgstr ""
+
+#: app/helpers.php:161
+msgid "Fireplace"
+msgstr ""
+
+#: app/helpers.php:163
+msgid "Lake View"
+msgstr ""
+
+#: app/helpers.php:165
+msgid "Swimming Pool"
+msgstr ""
+
+#: app/helpers.php:167
+msgid "View"
+msgstr ""
+
+#: app/helpers.php:169
+msgid "Wheelchair Accessible"
+msgstr ""
+
+#: app/helpers.php:171
+msgid "Luxury"
+msgstr ""
+
+#: app/helpers.php:173
+msgid "Minergie Certified"
+msgstr ""
+
+#: app/Options/Footer.php:89
+msgid "Update"
+msgstr ""
+
+#: app/Options/Footer.php:99
+msgid "Footer Updated"
+msgstr ""
+
+#: app/setup.php:80
+#: app/View/Composers/Partials/Search/Filters.php:82
+#: app/View/Composers/Partials/Search/Filters.php:83
+msgid "Any"
+msgstr ""
+
+#: app/setup.php:81
+msgid "Under"
+msgstr ""
+
+#: app/setup.php:82
+msgid "Over"
+msgstr ""
+
+#: app/setup.php:83
+msgid "No results found"
+msgstr ""
+
+#: app/setup.php:84
+msgid "Press to select"
+msgstr ""
+
+#: app/setup.php:97
+msgid "Request verification code"
+msgstr ""
+
+#: app/setup.php:98
+msgid "Back"
+msgstr ""
+
+#: app/setup.php:218
+msgid "Primary Navigation"
+msgstr ""
+
+#: app/setup.php:270
+msgid "White"
+msgstr ""
+
+#: app/setup.php:275
+msgid "Black"
+msgstr ""
+
+#: app/setup.php:308
+msgid "Regular / H6"
+msgstr ""
+
+#: app/setup.php:313
+msgid "H5"
+msgstr ""
+
+#: app/setup.php:318
+msgid "H4"
+msgstr ""
+
+#: app/setup.php:323
+msgid "H3"
+msgstr ""
+
+#: app/setup.php:328
+msgid "H2"
+msgstr ""
+
+#: app/setup.php:333
+msgid "H1"
+msgstr ""
+
+#: app/setup.php:338
+msgid "Huge"
+msgstr ""
+
+#: app/View/Composers/SingleValuation.php:63
+msgid "Valuation of my property"
+msgstr ""
+
+#: app/View/Composers/SingleValuation.php:65
+msgid "Dear Madam, Dear Sir,%%0D%%0A%%0D%%0AFollowing my online appraisal on your website, I would like to organise an on site visit with an expert in order to get an accurate estimate.%%0D%%0A%%0D%%0AYours sincerely,%%0D%%0A%s"
+msgstr ""
+
+#: app/View/Composers/Title.php:48
+msgid "Latest Posts"
+msgstr ""
+
+#: app/View/Composers/Title.php:58
+msgid "Search Results for %s"
+msgstr ""
+
+#: app/View/Composers/Title.php:64
+msgid "Not Found"
+msgstr ""
+
+#. Template Name of the theme
+msgid "About"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Contact"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Developments"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Flexible content"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Home"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Reference Developments"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Search Rental"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Search"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Valuation Form"
+msgstr ""
+
+#: resources/views/404.blade.php:5
+msgid "Page not found"
+msgstr ""
+
+#: resources/views/404.blade.php:6
+msgid "Sorry, but the page you were trying to view does not exist."
+msgstr ""
+
+#: resources/views/components/development-card.blade.php:15
+#: resources/views/components/featured-development.blade.php:26
+msgid "%s lot"
+msgstr ""
+
+#: resources/views/components/development-card.blade.php:15
+#: resources/views/components/featured-development.blade.php:26
+msgid "%s lots"
+msgstr ""
+
+#: resources/views/components/development-card.blade.php:22
+#: resources/views/components/listing-card.blade.php:13
+#: resources/views/components/lot.blade.php:72
+#: resources/views/partials/listings-developments/lot-modal.blade.php:10
+#: resources/views/partials/listings-developments/side-bar.blade.php:47
+msgid "Sold"
+msgstr ""
+
+#: resources/views/components/development-card.blade.php:44
+#: resources/views/components/featured-development.blade.php:29
+#: resources/views/partials/listings-developments/side-bar.blade.php:7
+msgid "Prices start at"
+msgstr ""
+
+#: resources/views/components/development-card.blade.php:54
+#: resources/views/components/featured-development.blade.php:34
+msgid "View development"
+msgstr ""
+
+#: resources/views/components/featured-listing-card.blade.php:23
+msgid "View property"
+msgstr ""
+
+#: resources/views/components/footer-office.blade.php:7
+#: resources/views/components/office-card.blade.php:9
+msgid "Phone"
+msgstr ""
+
+#: resources/views/components/footer-office.blade.php:8
+#: resources/views/components/office-card.blade.php:10
+msgid "Email"
+msgstr ""
+
+#: resources/views/components/listing-card.blade.php:22
+#: resources/views/partials/listings-developments/side-bar.blade.php:50
+msgid "Rented"
+msgstr ""
+
+#: resources/views/components/listing-card.blade.php:31
+#: resources/views/components/lot.blade.php:70
+#: resources/views/partials/listings-developments/lot-modal.blade.php:11
+#: resources/views/partials/listings-developments/side-bar.blade.php:53
+msgid "Reserved"
+msgstr ""
+
+#: resources/views/components/locality-search.blade.php:8
+msgid "Search location"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:28
+#: resources/views/partials/listings-developments/lots.blade.php:12
+msgid "Ref."
+msgstr ""
+
+#: resources/views/components/lot.blade.php:33
+#: resources/views/partials/listings-developments/lot-modal.blade.php:31
+#: resources/views/partials/listings-developments/lots.blade.php:13
+msgid "Floor"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:41
+#: resources/views/partials/listings-developments/lots.blade.php:15
+msgid "Beds"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:45
+#: resources/views/partials/listings-developments/details.blade.php:53
+#: resources/views/partials/listings-developments/features-row.blade.php:25
+#: resources/views/partials/listings-developments/lots.blade.php:16
+#: resources/views/partials/search/filters/living-surface.blade.php:2
+msgid "Living surface"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:49
+#: resources/views/partials/listings-developments/lot-modal.blade.php:85
+#: resources/views/partials/listings-developments/lots.blade.php:17
+msgid "Balcony"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:53
+#: resources/views/partials/listings-developments/lot-modal.blade.php:92
+#: resources/views/partials/listings-developments/lots.blade.php:18
+msgid "Garden"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:57
+#: resources/views/partials/listings-developments/lot-modal.blade.php:78
+#: resources/views/partials/listings-developments/lots.blade.php:19
+msgid "Terrace"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:61
+#: resources/views/partials/listings-developments/lot-modal.blade.php:99
+#: resources/views/partials/listings-developments/lots.blade.php:20
+msgid "Basement"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:65
+#: resources/views/partials/listings-developments/details.blade.php:59
+#: resources/views/partials/listings-developments/lots.blade.php:21
+msgid "Weighted surface"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:74
+#: resources/views/partials/listings-developments/lots.blade.php:22
+#: resources/views/partials/search/filters/price.blade.php:2
+msgid "Price"
+msgstr ""
+
+#: resources/views/components/lot.blade.php:79
+msgid "More info"
+msgstr ""
+
+#: resources/views/components/office-card.blade.php:3
+#: resources/views/partials/listings-developments/map.blade.php:11
+msgid "Address"
+msgstr ""
+
+#: resources/views/components/office-card.blade.php:13
+msgid "Opening hours"
+msgstr ""
+
+#: resources/views/forms/search.blade.php:3
+msgctxt "label"
+msgid "Search for:"
+msgstr ""
+
+#: resources/views/forms/search.blade.php:4
+msgctxt "placeholder"
+msgid "Search &hellip;"
+msgstr ""
+
+#: resources/views/forms/search.blade.php:7
+msgctxt "submit button"
+msgid "Search"
+msgstr ""
+
+#: resources/views/partials/comments.blade.php:5
+msgctxt "comments title"
+msgid "One response to &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s responses to &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: resources/views/partials/comments.blade.php:19
+msgid "&larr; Older comments"
+msgstr ""
+
+#: resources/views/partials/comments.blade.php:26
+msgid "Newer comments &rarr;"
+msgstr ""
+
+#: resources/views/partials/content-page.blade.php:2
+#: resources/views/partials/content-single.blade.php:16
+msgid "Pages:"
+msgstr ""
+
+#: resources/views/partials/entry-meta.blade.php:7
+msgid "By"
+msgstr ""
+
+#: resources/views/partials/flexible-content/hero.blade.php:60
+#: resources/views/template-home.blade.php:57
+msgid "Enter address"
+msgstr ""
+
+#: resources/views/partials/flexible-content/hero.blade.php:67
+#: resources/views/template-home.blade.php:64
+msgid "Estimate"
+msgstr ""
+
+#: resources/views/partials/listings-developments/description.blade.php:2
+msgid "Description"
+msgstr ""
+
+#: resources/views/partials/listings-developments/details.blade.php:1
+msgid "Property details"
+msgstr ""
+
+#: resources/views/partials/listings-developments/details.blade.php:5
+msgid "Number of rooms"
+msgstr ""
+
+#: resources/views/partials/listings-developments/details.blade.php:11
+msgid "Number of bedrooms"
+msgstr ""
+
+#: resources/views/partials/listings-developments/details.blade.php:17
+msgid "Number of bathrooms"
+msgstr ""
+
+#: resources/views/partials/listings-developments/details.blade.php:23
+msgid "Number of toilets"
+msgstr ""
+
+#: resources/views/partials/listings-developments/details.blade.php:29
+#: resources/views/partials/listings-developments/lot-modal.blade.php:47
+msgid "Indoor parking spaces"
+msgstr ""
+
+#: resources/views/partials/listings-developments/details.blade.php:35
+#: resources/views/partials/listings-developments/lot-modal.blade.php:51
+msgid "Outdoor parking spaces"
+msgstr ""
+
+#: resources/views/partials/listings-developments/details.blade.php:41
+#: resources/views/partials/listings-developments/lot-modal.blade.php:55
+msgid "Construction year"
+msgstr ""
+
+#: resources/views/partials/listings-developments/details.blade.php:47
+msgid "Renovation year"
+msgstr ""
+
+#: resources/views/partials/listings-developments/features-row.blade.php:9
+msgid "Lots"
+msgstr ""
+
+#: resources/views/partials/listings-developments/features-row.blade.php:50
+msgid "Bathrooms"
+msgstr ""
+
+#: resources/views/partials/listings-developments/features.blade.php:2
+msgid "Equipment & characteristics"
+msgstr ""
+
+#: resources/views/partials/listings-developments/lot-modal.blade.php:28
+msgid "Configuration"
+msgstr ""
+
+#: resources/views/partials/listings-developments/lot-modal.blade.php:39
+msgid "Bedrooms"
+msgstr ""
+
+#: resources/views/partials/listings-developments/lot-modal.blade.php:43
+msgid "Toilets"
+msgstr ""
+
+#: resources/views/partials/listings-developments/lot-modal.blade.php:61
+msgid "Surfaces"
+msgstr ""
+
+#: resources/views/partials/listings-developments/lot-modal.blade.php:64
+msgid "Gross"
+msgstr ""
+
+#: resources/views/partials/listings-developments/lot-modal.blade.php:71
+msgid "Living"
+msgstr ""
+
+#: resources/views/partials/listings-developments/lot-modal.blade.php:106
+msgid "Weighted"
+msgstr ""
+
+#: resources/views/partials/listings-developments/lot-modal.blade.php:117
+#: resources/views/partials/listings-developments/side-bar.blade.php:44
+msgid "Contact broker"
+msgstr ""
+
+#: resources/views/partials/listings-developments/map.blade.php:2
+msgid "Location"
+msgstr ""
+
+#: resources/views/partials/listings-developments/map.blade.php:6
+msgid "Postal code"
+msgstr ""
+
+#: resources/views/partials/listings-developments/side-bar.blade.php:12
+msgid "/ month"
+msgstr ""
+
+#: resources/views/partials/listings-developments/side-bar.blade.php:17
+msgid "Monthly charges:"
+msgstr ""
+
+#: resources/views/partials/listings-developments/side-bar.blade.php:55
+msgid "No lots available"
+msgstr ""
+
+#: resources/views/partials/search/filters.blade.php:44
+#: resources/views/template-search-rental.blade.php:33
+#: resources/views/template-search.blade.php:33
+msgid "Map"
+msgstr ""
+
+#: resources/views/partials/search/filters/type.blade.php:2
+msgid "Type"
+msgstr ""
+
+#: resources/views/single-valuation.blade.php:10
+msgid "Generating your appraisal"
+msgstr ""
+
+#: resources/views/single-valuation.blade.php:14
+msgid "Could not generate your appraisal at this time"
+msgstr ""
+
+#: resources/views/single-valuation.blade.php:18
+msgid "Appraisal result"
+msgstr ""
+
+#: resources/views/single-valuation.blade.php:27
+msgid "Current fair market value of your property"
+msgstr ""
+
+#: resources/views/single-valuation.blade.php:31
+msgid "Various subjective parameters like the building condition or construction standard can have a significant impact on the value."
+msgstr ""
+
+#: resources/views/single-valuation.blade.php:49
+msgid "I'd like to be contacted by an expert"
+msgstr ""
+
+#: resources/views/template-search-rental.blade.php:37
+#: resources/views/template-search.blade.php:37
+msgid "List"
+msgstr ""
+
+#: Custom
+msgid "Order By"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Listing Status"
+msgstr ""
+
+msgid "Latest"
+msgstr ""
+
+msgid "Highest Price"
+msgstr ""
+
+msgid "Lowest Price"
+msgstr ""
+
+msgid "Random"
+msgstr ""
+
+msgid "Highest Price"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "Land"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "For Sale"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Read more"
+msgstr ""
+
+msgid "Read less"
+msgstr ""
+
+msgid "From %s"
+msgstr ""
+
+msgid "Advanced Filters"
+msgstr ""
+
+msgid "Property Type"
+msgstr ""
+
+msgid "Request Viewing"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Select property type"
+msgstr ""
+
+msgid "Buy"
+msgstr ""
+
+msgid "Rent"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Min Price"
+msgstr ""
+
+msgid "Max Price"
+msgstr ""
+
+msgid "Accept"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Sort By"
+msgstr ""
+
+msgid "Enter a location"
+msgstr ""
+
+msgid "Listing Type"
+msgstr ""
+
+msgid "Delivered"
+msgstr ""
+
+msgid "Draft"
+msgstr ""
+
+msgid "Marketing"
+msgstr ""
+
+msgid "Construction"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Request File"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
+msgid "Contact us"
+msgstr ""
