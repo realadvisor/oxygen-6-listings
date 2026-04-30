@@ -1,6 +1,6 @@
-# Breakdance Custom Elements
+# Realadvisor Custom Elements
 
-Save your custom elements here to use them in Breakdance or easily share them across Breakdance installations.
+Save your custom elements here to use them in Realadvisor or easily share them across Realadvisor installations.
 
 ## Instructions
 

@@ -1,43 +1,43 @@
 <?php
 
 /**
- * Plugin Name: Breakdance Custom Elements
- * Plugin URI: https://breakdance.com/
- * Description: Boilerplate plugin to save your custom elements created with Element Studio.
- * Author: Breakdance
- * Author URI: https://breakdance.com/
+ * Plugin Name: Brokersites Oxygen 6
+ * Plugin URI: https://realadvisor.com
+ * Description: Oxygen 6 plugin for Brokersites for building with Oxygen 6s' Element Studio.
+ * Author: RealAdvisor
+ * Author URI: https://realadvisor.com
  * License: GPLv2
  * Text Domain: breakdance
  * Domain Path: /languages/
  * Version: 0.0.1
  */
 
-namespace BreakdanceCustomElements;
+namespace RealAdvisorBrokersites;
 
 use function Breakdance\Util\getDirectoryPathRelativeToPluginFolder;
 
 add_action('breakdance_loaded', function () {
     \Breakdance\ElementStudio\registerSaveLocation(
         getDirectoryPathRelativeToPluginFolder(__DIR__) . '/elements',
-        'BreakdanceCustomElements',
+        'RealAdvisorBrokersites',
         'element',
-        'Custom Elements',
+        'Realadvisor Elements',
         false
     );
 
     \Breakdance\ElementStudio\registerSaveLocation(
         getDirectoryPathRelativeToPluginFolder(__DIR__) . '/macros',
-        'BreakdanceCustomElements',
+        'RealAdvisorBrokersites',
         'macro',
-        'Custom Macros',
+        'Realadvisor Macros',
         false,
     );
 
     \Breakdance\ElementStudio\registerSaveLocation(
         getDirectoryPathRelativeToPluginFolder(__DIR__) . '/presets',
-        'BreakdanceCustomElements',
+        'RealAdvisorBrokersites',
         'preset',
-        'Custom Presets',
+        'Realadvisor Presets',
         false,
     );
 },
